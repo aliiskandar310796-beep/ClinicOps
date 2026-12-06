@@ -105,13 +105,28 @@ def test_public_termbase_file_is_valid_and_matches_expected_state() -> None:
     on 2026-11-21; TB-1079 (Art. 29(1)) was likewise promoted on
     2026-11-22 but enters this file already verified. Every other row
     present before this change is byte-identical to the file on PR #126.
+
+    2026-12-06 t0-termbase Sunday PR: adds TB-1241..TB-1994 from the nine
+    nightly runs 2026-11-23..2026-12-06 (no run on 11-24, 11-28..12-02; the
+    11-29 PR night was missed), all quoted from the EUR-Lex consolidated EN
+    and DA texts (20.03.2023) -- MDR 2017/745 Art. 33(5)-(9) and 34
+    (Chapter III complete), Chapter IV Art. 35-50 complete at sentence level
+    (notified bodies), the Chapter V title and Section 1/2 headings, Art.
+    51-53 complete and Art. 54 complete (clinical evaluation consultation
+    procedure). 700 `verified`, 54 `candidate`. Ten rows present before this
+    change are changed IN PLACE, each documented in that night's Drive log:
+    TB-1120 and TB-1205 (NOTE re-reads, status unchanged, 2026-11-23),
+    TB-1240 (2026-11-23), TB-1454 (2026-11-27), TB-1520 (2026-12-03) and
+    TB-1747..TB-1749 (2026-12-04) promoted `candidate` -> `verified` after
+    the missing half was quoted at source. Every other row present before
+    this change is byte-identical to the file on PR #163.
     """
     assert validate(PUBLIC) == []
     rows = read_rows(PUBLIC)
-    assert len(rows) == 1240
+    assert len(rows) == 1994
     assert Counter(r["status"] for r in rows) == {
-        "verified": 1144,
-        "candidate": 96,
+        "verified": 1844,
+        "candidate": 150,
     }
     assert all(r["domain"] == "regulatory" for r in rows)
     assert all(r["source_url"] for r in rows)
