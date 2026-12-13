@@ -120,13 +120,26 @@ def test_public_termbase_file_is_valid_and_matches_expected_state() -> None:
     TB-1747..TB-1749 (2026-12-04) promoted `candidate` -> `verified` after
     the missing half was quoted at source. Every other row present before
     this change is byte-identical to the file on PR #163.
+
+    2026-12-13 t0-termbase Sunday PR: adds TB-1995..TB-2360 from the six
+    nightly runs 2026-12-07..2026-12-13 (no run on 12-09), all quoted from the
+    EUR-Lex consolidated EN and DA texts (20.03.2023) -- MDR 2017/745 Art.
+    55-60 complete (Chapter V Section 2 complete), the Chapter VI title and
+    Art. 61 complete (clinical evaluation), the Chapter VII title, Section 1
+    Art. 83-86 complete (post-market surveillance, PSUR), the Section 2
+    heading and Art. 87-88 complete (vigilance reporting, trend reporting).
+    313 `verified`, 53 `candidate`. One row present before this change is
+    changed IN PLACE, documented in the 2026-12-13 Drive log: TB-2262
+    (83(3)(h) 'trend reporting') promoted `candidate` -> `verified` once the
+    Art. 88 heading pair was quoted in both languages. Every other row
+    present before this change is byte-identical to the file on PR #173.
     """
     assert validate(PUBLIC) == []
     rows = read_rows(PUBLIC)
-    assert len(rows) == 1994
+    assert len(rows) == 2360
     assert Counter(r["status"] for r in rows) == {
-        "verified": 1844,
-        "candidate": 150,
+        "verified": 2157,
+        "candidate": 203,
     }
     assert all(r["domain"] == "regulatory" for r in rows)
     assert all(r["source_url"] for r in rows)
