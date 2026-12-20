@@ -133,13 +133,30 @@ def test_public_termbase_file_is_valid_and_matches_expected_state() -> None:
     (83(3)(h) 'trend reporting') promoted `candidate` -> `verified` once the
     Art. 88 heading pair was quoted in both languages. Every other row
     present before this change is byte-identical to the file on PR #173.
+
+    2026-12-20 t0-termbase Sunday PR: adds TB-2361..TB-2865 from the five
+    nightly runs 2026-12-14, 12-17, 12-18, 12-19 and 12-20 (no run on 12-15,
+    12-16) -- MDR 2017/745 Art. 89-92 complete (Chapter VII Section 2
+    complete), the Section 3 title and Art. 93-100 complete (market
+    surveillance; Chapter VII complete), the Chapter VIII title and Art.
+    101-105 complete (competent authorities, cooperation, MDCG, support by
+    the Commission, tasks of the MDCG). 495 `verified`, 10 `candidate`. DA
+    side throughout from the EUR-Lex consolidated DA text (20.03.2023; its
+    URL is every row's `source_url`). EN side: EUR-Lex consolidated EN
+    (20.03.2023) for 12-14, 12-17 and 12-18; for 12-19 and 12-20 the EUR-Lex
+    EN page served 0 characters, so the EN side was verified against the
+    as-adopted text on legislation.gov.uk (named in each row's NOTE) and
+    those 257 rows are capped at confidence 0.85 (headings 0.9) pending an
+    EN re-check against the EUR-Lex consolidation. No row present before
+    this change is changed; every one is byte-identical to the file on
+    PR #182.
     """
     assert validate(PUBLIC) == []
     rows = read_rows(PUBLIC)
-    assert len(rows) == 2360
+    assert len(rows) == 2865
     assert Counter(r["status"] for r in rows) == {
-        "verified": 2157,
-        "candidate": 203,
+        "verified": 2652,
+        "candidate": 213,
     }
     assert all(r["domain"] == "regulatory" for r in rows)
     assert all(r["source_url"] for r in rows)
