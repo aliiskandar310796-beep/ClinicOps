@@ -25,6 +25,9 @@ node_modules/
 Claude outputs/
 ClinicOps-Vault/
 *.obsidian/
+# Tier-0 autonomy staging folders (by-reference uploads to Drive/Projects; hold NEEDS_ALI copies)
+.autonomy_tmp_*/
+.autonomy_tmp_*
 
 # Local archives and macOS metadata
 .DS_Store
