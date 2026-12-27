@@ -150,13 +150,30 @@ def test_public_termbase_file_is_valid_and_matches_expected_state() -> None:
     EN re-check against the EUR-Lex consolidation. No row present before
     this change is changed; every one is byte-identical to the file on
     PR #182.
+
+    2026-12-27 t0-termbase Sunday PR: adds TB-2866..TB-3482 from the six
+    nightly runs 2026-12-21, 12-23, 12-24, 12-25, 12-26 and 12-27 (no run on
+    12-22) -- MDR 2017/745 Art. 106-108 (Chapter VIII complete), Chapter IX
+    Art. 109-113 complete, Chapter X Art. 114-119 complete; IVDR 2017/746
+    Chapter IX Art. 102-106 and Chapter X Art. 107-109 complete, Chapter VII
+    Section 1 Art. 78-81 and Section 2 Art. 82-87 (Art. 84(9)-(11) only for
+    Art. 84; 84(1)-(8) pending), the Section 3 title and the Art. 88 heading.
+    603 `verified`, 14 `candidate`. The MDR rows (12-21, 12-23, 12-24) carry
+    the EUR-Lex DA 20.03.2023 URL as `source_url` with the EN side verified
+    against the as-adopted text on legislation.gov.uk (named in each NOTE)
+    and are capped at confidence 0.85 (headings 0.9) pending an EN re-check;
+    the IVDR rows carry the EUR-Lex IVDR EN 10.01.2025 consolidation as
+    `source_url` against the EUR-Lex IVDR DA 11.03.2023 consolidation (no
+    amendment marker in any rowed provision on either side). No row present
+    before this change is changed; every one is byte-identical to the file
+    on PR #188.
     """
     assert validate(PUBLIC) == []
     rows = read_rows(PUBLIC)
-    assert len(rows) == 2865
+    assert len(rows) == 3482
     assert Counter(r["status"] for r in rows) == {
-        "verified": 2652,
-        "candidate": 213,
+        "verified": 3255,
+        "candidate": 227,
     }
     assert all(r["domain"] == "regulatory" for r in rows)
     assert all(r["source_url"] for r in rows)
