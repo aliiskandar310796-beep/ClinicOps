@@ -1,12 +1,12 @@
 # EUDAMED watch — latest snapshot (aggregate)
 
-- Snapshot date: 2026-12-02
-- Extracted at (UTC): 2026-12-02T02:26:05+00:00
+- Snapshot date: 2027-01-01
+- Extracted at (UTC): 2027-01-01T14:56:43+00:00
 - Tool: eudamed_watch 1.0.0 (mode: live)
-- Snapshot sha256: `9625fe1c237436e47a5c78f4d5c8d4fd292627f1ff7ce2f99ccd2ebbd0ae7003`
+- Snapshot sha256: `40636edb852cea36cc2bcced36f18fcd31026f2fb9470bd526da681237b390ec`
 - Anonymisation: aggregate+keyed
 - Recorded failures: 14 (search_page=14)
-- Diff against previous snapshot: diffs/2026-12-02.md
+- Diff against previous snapshot: diffs/2027-01-01.md
 
 Committed outputs are aggregate-level only and are designed to contain no string identifying a manufacturer, device, trade name, identifier or SS(C)P reference. Per-device rows, where present, are keyed by a truncated HMAC-SHA256 of the Basic UDI-DI under a private key and carry only classification-level fields.
 
@@ -29,7 +29,7 @@ Committed outputs are aggregate-level only and are designed to contain no string
 
 ## Standing limits
 
-- Extraction date: 2026-12-02.
+- Extraction date: 2027-01-01.
 - This is a snapshot of what the public EUDAMED record showed at the extraction date. It is not a compliance, conformity or diligence statement about any named company, and must not be quoted as one.
 - Trade-name search is a case-insensitive, unanchored substring match. Results can include unrelated devices; rows are filtered client-side by manufacturer_contains where configured.
 - Zero results means 'not findable under that search string at that time', not 'not registered'.
