@@ -30,3 +30,6 @@ ClinicOps-Vault/
 .DS_Store
 /*.bundle
 /*.tar.gz
+
+# Tier-0 autonomy run outputs (canonical copies live in Drive ClinicOps-Autonomy)
+.autonomy-out/
